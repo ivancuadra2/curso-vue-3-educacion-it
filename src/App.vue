@@ -5,6 +5,7 @@ import TodoList from './components/TodoList.vue'
 import ListaAlumnos from './ejercicios/ejercicio1/ListaAlumnos.vue'
 import TiendaOnline from './ejercicios/ejercicio2/TiendaOnline.vue'
 import AgendaContactos from './ejercicios/ejercicio3/AgendaContactos.vue'
+import BasicCard from './ejercicios/ejercicio4/BasicCard.vue'
 
 const vista = ref('clase')
 </script>
@@ -21,10 +22,21 @@ const vista = ref('clase')
     <template v-if="vista === 'clase'">
       <TarjetaSupermercado />
       <TodoList />
-    </template>
+    </template>    
     <ListaAlumnos v-else-if="vista === 'ej1'" />
     <TiendaOnline v-else-if="vista === 'ej2'" />
     <AgendaContactos v-else-if="vista === 'ej3'" />
+    <!-- <BasicCard :titulo="'tarjeta 1'"> 
+  
+    </BasicCard>
+    <BasicCard> 
+      <template #header> 
+        <h1>Tarjeta 2</h1>
+      </template>
+      <template #footer> 
+        Este es mi footer
+      </template>
+    </BasicCard> -->
   </main>
 </template>
 
