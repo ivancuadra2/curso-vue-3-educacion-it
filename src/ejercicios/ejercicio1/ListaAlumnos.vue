@@ -8,7 +8,7 @@
          ========================================================= -->
     <label>
       Mostrar:
-      <select>
+      <select v-model="filtro">
         <option value="todos">Todos</option>
         <option value="aprobados">Aprobados</option>
         <option value="desaprobados">Desaprobados</option>
@@ -27,12 +27,20 @@
                  (usá v-if).
          TODO 6: Agregá un botón "Eliminar" que llame a eliminar(alumno.id).
          ========================================================= -->
-    <ul>
-      <li>
-        <!-- Reemplazá este <li> de ejemplo por el v-for -->
-        Nombre del alumno - Nota
+    <ul v-for="alumno in alumnosFiltrados()">
+      <li class="aprobado">
+          {{ alumno.nombre }} - {{ alumno.nota }}
       </li>
+      <label v-if="!alumno.presente">Ausente</label>
+      <label v-else> Presente </label> 
+
     </ul>
+    <!-- <ul v-for="alumno in alumnos.filter(al => al.nota <= 6)">
+      <li class="desaprobado">
+          {{ alumno.nombre }} - {{ alumno.nota }}
+      </li>
+      <label v-if="!alumno.presente">Ausente</label>
+    </ul> -->
 
     <!-- =========================================================
          TODO 7: Si `alumnosFiltrados()` está vacío, ocultá la lista y
@@ -68,7 +76,9 @@ const filtro = ref('todos')
 //   'ausentes'     -> presente === false
 // Pista: usá alumnos.value.filter(...)
 const alumnosFiltrados = () => {
-  return alumnos.value
+  if (filtro.value === 'aprobados') return alumnos.value.filter(al => al.nota > 6 )
+  else if (filtro.value === 'desaprobados') return alumnos.value.filter(al => al.nota <=6 )
+  else if (filtro.value=== 'ausentes') return alumnos.value.filter(al => al.presente === false)
 }
 
 // TODO 10: Eliminá del array el alumno con ese id.

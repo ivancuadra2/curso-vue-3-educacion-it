@@ -123,6 +123,62 @@ TiendaOnline
 
 ---
 
+## 🧭 Ejercicio 4 · Navegación con Vue Router
+
+**Temas:** `createRouter`, `RouterLink`, `RouterView`, rutas dinámicas (`:id`), `useRoute`, `useRouter`, página 404
+
+**Archivos a crear:** `src/router/index.js`, `src/views/ClaseView.vue` y en `src/ejercicios/ejercicio4/`: `cursos.js`, `CursosLista.vue`, `CursoDetalle.vue`, `NoEncontrado.vue`
+
+Hoy el menú de arriba cambia de vista con un `ref` y muchos `v-if`. La idea es reemplazarlo por **rutas de verdad** (con URL propia, botón "atrás" del navegador, etc.) y sumar un mini catálogo de cursos con página de detalle.
+
+```
+/                       → ClaseView
+/ejercicio1             → ListaAlumnos
+/ejercicio2             → TiendaOnline
+/ejercicio3             → AgendaContactos
+/cursos                 → CursosLista
+/cursos/:id             → CursoDetalle
+/cualquier-otra-cosa    → NoEncontrado (404)
+```
+
+### Consigna
+0. Instalá el router:
+   ```sh
+   npm install vue-router@4
+   ```
+1. **ClaseView.vue:** mové a este componente lo que hoy se muestra en "Clase" (`TarjetaSupermercado` y `TodoList`).
+2. **router/index.js:** creá el router con `createRouter` y `createWebHistory`, y definí las rutas `/`, `/ejercicio1`, `/ejercicio2` y `/ejercicio3` apuntando a los componentes que ya existen.
+3. **main.js:** registrá el router con `app.use(router)` antes del `mount`.
+4. **App.vue:**
+   - Reemplazá los `<button>` del menú por `<RouterLink>` (sumá uno para **Cursos**).
+   - Reemplazá todo el bloque de `v-if` / `v-else-if` por un `<RouterView />`.
+   - Borrá el `ref` `vista`, que ya no hace falta.
+   - Hacé que el link de la página actual se vea resaltado (pista: la clase `router-link-exact-active` o la opción `linkActiveClass` del router).
+5. **cursos.js:** exportá un array con al menos 4 cursos:
+   ```js
+   export const cursos = [
+     { id: 1, nombre: 'Vue 3 desde cero', docente: 'Ana', horas: 24 },
+     // ...
+   ]
+   ```
+6. **CursosLista.vue** (ruta `/cursos`): listá los cursos con `v-for`, y que cada nombre sea un `<RouterLink>` a `/cursos/:id`.
+7. **CursoDetalle.vue** (ruta `/cursos/:id`):
+   - Leé el `id` de la URL con `useRoute()` (ojo: llega como **string**).
+   - Buscá el curso y mostrá nombre, docente y horas.
+   - Si no existe, mostrá **"Curso no encontrado"**.
+   - Agregá un botón **Volver** que use `useRouter()` para ir a `/cursos`.
+8. **NoEncontrado.vue:** agregá al final una ruta *catch-all* `/:pathMatch(.*)*` que muestre **"Página no encontrada"** y un link al inicio.
+
+> 💡 Probá escribir a mano en la barra del navegador `/cursos/2`, `/cursos/99` y `/cualquiercosa` para verificar que todo funcione.
+
+**Bonus:**
+- Darle `name` a las rutas y navegar por nombre: `:to="{ name: 'curso', params: { id: curso.id } }"`.
+- Usar `props: true` en la ruta de detalle para recibir el `id` como prop en lugar de usar `useRoute()`.
+- Cargar las vistas con *lazy loading*: `component: () => import('...')`.
+- Un buscador en `/cursos` que guarde el texto en la URL como query (`/cursos?buscar=vue`).
+
+---
+
 ## Herramientas recomendadas
 
 - [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar)

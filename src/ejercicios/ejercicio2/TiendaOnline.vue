@@ -11,14 +11,14 @@
                      - Pasale el producto por prop:  :producto="producto"
                      - Escuchá su evento:            @agregar="agregarAlCarrito"
              ========================================================= -->
-        <ProductoItem />
+        <ProductoItem v-for="producto in productos" :producto="producto" @agregar-producto="agregarAlCarrito"/>
       </div>
 
       <!-- =========================================================
            TODO 2: Usá <CarritoResumen> pasándole el carrito por prop
                    (:items="carrito") y escuchá su evento @quitar.
            ========================================================= -->
-      <CarritoResumen />
+      <CarritoResumen  :items="carrito"/>
     </div>
   </section>
 </template>
@@ -43,7 +43,11 @@ const carrito = ref([])
 //   - Si no está, agregalo con cantidad: 1.
 //   - Restale 1 al stock del producto.
 //   Pista: carrito.value.find(item => item.id === producto.id)
-const agregarAlCarrito = (producto) => {}
+const agregarAlCarrito = (producto) => {
+  console.log('Producto',producto)
+  carrito.value.push(producto)
+
+}
 
 // TODO 4: Recibís el id del item a quitar.
 //   - Restale 1 a su cantidad (si llega a 0, sacalo del carrito).
