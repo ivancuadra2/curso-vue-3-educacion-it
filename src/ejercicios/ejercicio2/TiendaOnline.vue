@@ -45,7 +45,12 @@ const carrito = ref([])
 //   Pista: carrito.value.find(item => item.id === producto.id)
 const agregarAlCarrito = (producto) => {
   console.log('Producto',producto)
-  carrito.value.push(producto)
+  const {nombre, id, precio} = producto
+  const itemCarrito = {
+    nombre, id, precio
+    
+  }
+  carrito.value.push(itemCarrito)
 
 }
 

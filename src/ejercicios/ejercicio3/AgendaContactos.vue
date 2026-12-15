@@ -1,12 +1,12 @@
 <template>
   <section>
+    
     <h2>Ejercicio 3 · Agenda de contactos</h2>
-
+    <button @click="redirigir">Ir a ListaAlumnos</button>
     <!-- TODO 12: Escuchá el evento @crear del formulario y llamá a `agregarContacto`. -->
     <FormularioContacto />
 
-    <!-- TODO 13: Mostrá "Favoritos: X" usando `cantidadFavoritos()`. -->
-    <p>Favoritos: ?</p>
+    <p>Favoritos: {{ cantidadFavoritos() }}</p>
 
     <!-- =========================================================
          TODO 14: Recorré `contactos` con v-for y renderizá una
@@ -34,12 +34,20 @@
 import { ref } from 'vue'
 import TarjetaBase from './TarjetaBase.vue'
 import FormularioContacto from './FormularioContacto.vue'
+import { useRoute, useRouter } from 'vue-router'
 
 const contactos = ref([
   { id: 1, nombre: 'Lucía Pérez', telefono: '11-5555-1111', email: 'lucia@mail.com', favorito: true },
   { id: 2, nombre: 'Martín Gómez', telefono: '11-5555-2222', email: '', favorito: false },
   { id: 3, nombre: 'Sofía Díaz', telefono: '11-5555-3333', email: 'sofia@mail.com', favorito: false },
 ])
+
+const router = useRouter()
+
+const redirigir = () => {
+  router.back()
+  // router.push('/ListaAlumnos')
+}
 
 let proximoId = 4
 

@@ -7,10 +7,10 @@ import TiendaOnline from './ejercicios/ejercicio2/TiendaOnline.vue'
 import AgendaContactos from './ejercicios/ejercicio3/AgendaContactos.vue'
 import BasicCard from './ejercicios/ejercicio4/BasicCard.vue'
 
-const vista = ref('clase')
+const nombre = ref('')
 </script>
 
-<template>
+<!-- <template>
   <nav class="menu">
     <button :class="{ activo: vista === 'clase' }" @click="vista = 'clase'">Clase</button>
     <button :class="{ activo: vista === 'ej1' }" @click="vista = 'ej1'">Ejercicio 1</button>
@@ -26,17 +26,23 @@ const vista = ref('clase')
     <ListaAlumnos v-else-if="vista === 'ej1'" />
     <TiendaOnline v-else-if="vista === 'ej2'" />
     <AgendaContactos v-else-if="vista === 'ej3'" />
-    <!-- <BasicCard :titulo="'tarjeta 1'"> 
   
-    </BasicCard>
-    <BasicCard> 
-      <template #header> 
-        <h1>Tarjeta 2</h1>
-      </template>
-      <template #footer> 
-        Este es mi footer
-      </template>
-    </BasicCard> -->
+  </main>
+</template> -->
+
+<template>
+  <h1>Hello App!</h1>
+  <p><strong>Current route path:</strong> {{ $route.fullPath }}</p>
+  <input v-model="nombre">
+  <h1>{{ nombre }}</h1>
+  <nav>
+    <RouterLink to="/ListaAlumnos">Go Lista de alumnos</RouterLink>
+    <RouterLink to="/Tienda">Go to Tienda</RouterLink>
+    <RouterLink to="/alumnos/21/Ivan">Go to Agenda</RouterLink>
+  </nav>
+  <main>
+    <RouterView />
+    
   </main>
 </template>
 
