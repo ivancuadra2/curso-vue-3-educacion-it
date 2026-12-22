@@ -1,7 +1,7 @@
 <template>
   <section>
     <h2>Ejercicio 2 · Tienda online</h2>
-
+    <p v-if="cargando">Está cargando...</p>
     <div class="tienda">
       <div class="productos">
         <h3>Productos</h3>
@@ -11,7 +11,12 @@
                      - Pasale el producto por prop:  :producto="producto"
                      - Escuchá su evento:            @agregar="agregarAlCarrito"
              ========================================================= -->
-        <ProductoItem v-for="producto in productos" :producto="producto" @agregar-producto="agregarAlCarrito"/>
+        <!-- <ProductoItem v-for="producto in productos" :producto="producto" @agregar-producto="agregarAlCarrito"/> -->
+        <!-- <TarjetaProductoFakeStore v-for="producto in productos" :producto="producto" @agregar-producto="agregarAlCarrito"/> -->
+        <button @click="agregarProductoALaLista">Agregar producto</button>
+        <TarjetaProductoMockApi v-for="producto in productos" :producto="producto" @agregar-producto="agregarAlCarrito"/>
+        
+
       </div>
 
       <!-- =========================================================
@@ -24,16 +29,30 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import ProductoItem from './ProductoItem.vue'
 import CarritoResumen from './CarritoResumen.vue'
+import TarjetaProductoFakeStore from './TarjetaProductoFakeStore.vue'
+import TarjetaProductoMockApi  from './TarjetaProductoMockApi.vue'
+import { obtenerProductos, crearProducto } from '../../services/productosService.js'
+import { useProductos } from '@/composables/productos.js' 
 
-const productos = ref([
-  { id: 1, nombre: 'Remera', precio: 15000, stock: 3 },
-  { id: 2, nombre: 'Pantalón', precio: 32000, stock: 1 },
-  { id: 3, nombre: 'Zapatillas', precio: 85000, stock: 0 },
-  { id: 4, nombre: 'Gorra', precio: 9000, stock: 5 },
-])
+
+
+const { productos, cargando} = useProductos()
+
+
+const agregarProductoALaLista = async () => {
+  const data = {
+      nombre:'Mesa',
+      precio: 10,
+      descripcion: 'Una Mesa linda'
+    }
+
+  const productoCreado = await crearProducto(data)
+  console.log('Producto creado: ', productoCreado)
+  productos.value.push(productoCreado)
+}
 
 // Cada item del carrito tiene la forma: { id, nombre, precio, cantidad }
 const carrito = ref([])
