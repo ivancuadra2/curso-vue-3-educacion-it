@@ -179,6 +179,52 @@ Hoy el menú de arriba cambia de vista con un `ref` y muchos `v-if`. La idea es 
 
 ---
 
+## 🛍️ Ejercicio 6 · Carrito en la barra superior
+
+**Temas:** Pinia (`defineStore`, `storeToRefs`), `ref`, `computed`, `reduce`, `v-if` / `v-else`, `v-for`, `@click`
+
+**Archivos:**
+
+| Archivo | Rol |
+|---|---|
+| `src/stores/tienda.js` | **Store.** Tiene el carrito y las funciones que lo modifican. |
+| `src/layouts/CarritoMenu.vue` | Ícono de la barra superior y panel con el resumen. Tiene los `TODO`. |
+
+La barra superior ya tiene el ícono del carrito, pero es una maqueta: el panel está siempre abierto y muestra datos fijos. Hay que hacerlo funcionar para que, al agregar productos en la **Tienda**, el resumen se actualice solo.
+
+```
+TarjetaProductoMockApi ──agregarAlCarrito(producto)──▶ store tienda ──carrito──▶ CarritoMenu
+```
+
+### Consigna
+1. **Abrir y cerrar:** el panel empieza cerrado y se abre o se cierra al tocar el ícono.
+2. **Store:** completá `agregarAlCarrito` para que cada item tenga `cantidad`. Si el producto ya está en el carrito, sumale 1; si no, agregalo con cantidad 1.
+3. **Conectar:** traé el carrito desde el store en `CarritoMenu`.
+4. **Calcular:** obtené la cantidad total de productos y el precio total.
+5. **Contador:** mostrá la cantidad total sobre el ícono. Si el carrito está vacío, el contador no se ve.
+6. **Carrito vacío:** mostrá "El carrito está vacío" cuando no haya productos; si hay, mostrá la lista y el total.
+7. **Lista:** por cada producto mostrá nombre, cantidad y subtotal (precio × cantidad).
+8. **Total:** mostrá el precio total del carrito.
+
+### Para comprobar que funciona
+En la Tienda, agregá dos veces un producto y una vez otro:
+- El contador muestra **3**.
+- La lista tiene **2** renglones, y el primero dice **x 2**.
+- El total es la suma de los subtotales.
+- Si vas a otra sección desde el menú, el carrito se mantiene.
+
+> 💡 La API manda el precio como **texto** (`"991.00"`). Convertilo con `Number()` antes de sumar.
+
+> 🤔 Para pensar: ¿por qué el carrito está en el store y no llega por `props`? ¿Y la variable que abre y cierra el panel, dónde conviene que esté?
+
+**Bonus:**
+- Botón **Quitar** en cada producto: resta 1 a la cantidad y, si llega a 0, lo saca del carrito.
+- Botón **Vaciar carrito**.
+- Cerrar el panel con la tecla Escape (`@keydown.esc`).
+- Guardar el carrito en `localStorage` para no perderlo al recargar la página.
+
+---
+
 ## Herramientas recomendadas
 
 - [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar)

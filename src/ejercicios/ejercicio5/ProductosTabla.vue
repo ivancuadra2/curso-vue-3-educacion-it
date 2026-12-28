@@ -45,12 +45,15 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { obtenerProductos } from '../../services/productosService.js'
-import { useProductos} from '@/composables/productos.js'
+// import { useProductos} from '@/composables/productos.js'
+
+import {useTiendaStore} from '@/stores/tienda.js'
+import { storeToRefs } from 'pinia'
 
 // useRouter() nos permite navegar desde el código (router.push)
 const router = useRouter()
-
-const { productos, cargando} = useProductos()
+const tienda = useTiendaStore()
+const { productos, cargando} = storeToRefs(tienda)
 
 // const productos = ref([])
 // const cargando = ref(true)

@@ -8,23 +8,17 @@
       <p class="descripcion">{{ producto.descripcion }}</p>
       <p class="fecha">Publicado el {{ fechaFormateada }}</p>
 
-      <button>Agregar al carrito</button>
+      <button @click="tienda.agregarAlCarrito(producto)">Agregar al carrito</button>
     </div>
   </article>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import {useTiendaStore} from '@/stores/tienda'
 
-// Formato esperado:
-// {
-//   id: '1',                               // ¡string!
-//   nombre: 'Table',
-//   precio: '991.00',                      // ¡string! hay que pasarlo a número
-//   descripcion: '...',
-//   image: 'https://picsum.photos/...',
-//   createdAt: '2026-12-16T11:50:21.726Z'  // fecha en formato ISO
-// }
+const tienda = useTiendaStore()
+
 const props = defineProps({
   producto: { type: Object, required: true },
 })

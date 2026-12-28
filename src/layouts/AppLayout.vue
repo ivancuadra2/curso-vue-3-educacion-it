@@ -4,6 +4,7 @@
       <h1 class="titulo">Curso Vue · Educación IT</h1>
       <!-- La clase actual sale del "meta" de la ruta (ver router/index.js) -->
       <p class="clase">▶ {{ claseActual }}</p>
+      <CarritoMenu />
     </header>
 
     <aside class="lateral">
@@ -21,6 +22,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import MenuLateral from './MenuLateral.vue'
+import CarritoMenu from './CarritoMenu.vue'
 
 const route = useRoute()
 
@@ -40,7 +42,7 @@ const claseActual = computed(() => route.meta.clase ?? 'Elegí una clase del men
 .header {
   grid-area: header;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
@@ -50,7 +52,7 @@ const claseActual = computed(() => route.meta.clase ?? 'Elegí una clase del men
   font-family: 'Press Start 2P', monospace;
 }
 .titulo {
-  margin: 0;
+  margin: 0 auto 0 0; /* empuja la clase y el carrito a la derecha */
   font-size: 1.1rem;
   line-height: 1.6;
   color: #fff;
