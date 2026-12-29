@@ -41,13 +41,11 @@ import TarjetaProductoMockApi  from './TarjetaProductoMockApi.vue'
 import { obtenerProductos, crearProducto } from '../../services/productosService.js'
 // import { useProductos } from '@/composables/productos.js' 
 import { useTiendaStore } from  '@/stores/tienda.js'
-import {useCounterStore } from '@/stores/contactos.js'
 import { storeToRefs } from 'pinia'
 
 
 
 const tienda = useTiendaStore()
-const contadorStore = useCounterStore()
 
 // const {contador, name } = storeToRefs(contadorStore)
 

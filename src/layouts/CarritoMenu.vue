@@ -2,7 +2,7 @@
   <!-- Ejercicio 6 · Carrito en la barra superior (la consigna está en el README) -->
   <div class="carrito-menu">
     <!-- TODO 2: Al hacer click, abrí el resumen si está cerrado y cerralo si está abierto. -->
-    <button class="boton-carrito" aria-label="Carrito">
+    <button @click="menuAbierto = !menuAbierto" class="boton-carrito" aria-label="Carrito">
       <!-- SVG en vez de emoji: con currentColor toma el color del botón -->
       <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -17,7 +17,7 @@
     </button>
 
     <!-- TODO 3: Mostrá esta sección solo cuando el resumen esté abierto (v-if). -->
-    <section class="resumen">
+    <section v-if="menuAbierto" class="resumen">
       <h2>Tu carrito</h2>
 
       <!-- TODO 8: Si el carrito está vacío mostrá este mensaje (v-if).
@@ -26,10 +26,11 @@
 
       <!-- TODO 9: Recorré el carrito con v-for y mostrá un <li> por producto,
                    con su nombre, cantidad y subtotal (precio * cantidad). -->
-      <ul>
+      <ul v-for="item in carrito">
         <li>
-          <span class="nombre">Producto de ejemplo x 1</span>
-          <span>$ 0</span>
+          <span class="nombre"> {{item.nombre}}x {{ item.cantidad }}</span>
+          <span>$ {{ item.cantidad * item.precio }}</span>
+          <button @click="tienda.quitarProductoDelCarro(item.id)"> Quitar </button>
         </li>
       </ul>
 
@@ -43,6 +44,16 @@
 </template>
 
 <script setup>
+
+import {ref} from 'vue'
+import {  useTiendaStore} from '@/stores/tienda'
+import { storeToRefs} from 'pinia'
+
+const tienda = useTiendaStore()
+const {carrito} = storeToRefs(tienda)
+
+
+const menuAbierto = ref(false)
 // TODO 1: Creá una variable reactiva que indique si el resumen está abierto.
 //   Tiene que empezar cerrado.
 

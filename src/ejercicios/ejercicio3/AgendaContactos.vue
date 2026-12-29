@@ -24,7 +24,8 @@
                   El texto debe ser "★ Quitar favorito" o "☆ Marcar favorito"
                   según corresponda.
          ========================================================= -->
-    <TarjetaBase />
+    <TarjetaBase v-for="contacto in contactos" :titulo="contacto.nombre"/>
+    <!-- {{ contactosStore.contactos }} -->
 
     <!-- TODO 17: Si no hay contactos, mostrá "La agenda está vacía". -->
   </section>
@@ -35,18 +36,24 @@ import { ref } from 'vue'
 import TarjetaBase from './TarjetaBase.vue'
 import FormularioContacto from './FormularioContacto.vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useContactosStore } from '@/stores/contactos'
+import {storeToRefs} from 'pinia'
 
-const contactos = ref([
-  { id: 1, nombre: 'Lucía Pérez', telefono: '11-5555-1111', email: 'lucia@mail.com', favorito: true },
-  { id: 2, nombre: 'Martín Gómez', telefono: '11-5555-2222', email: '', favorito: false },
-  { id: 3, nombre: 'Sofía Díaz', telefono: '11-5555-3333', email: 'sofia@mail.com', favorito: false },
-])
+const contactosStore = useContactosStore()
+
+const { contactos } = storeToRefs(contactosStore)
+
+
+// const contactos = ref([
+//   { id: 1, nombre: 'Lucía Pérez', telefono: '11-5555-1111', email: 'lucia@mail.com', favorito: true },
+//   { id: 2, nombre: 'Martín Gómez', telefono: '11-5555-2222', email: '', favorito: false },
+//   { id: 3, nombre: 'Sofía Díaz', telefono: '11-5555-3333', email: 'sofia@mail.com', favorito: false },
+// ])
 
 const router = useRouter()
 
 const redirigir = () => {
   router.back()
-  // router.push('/ListaAlumnos')
 }
 
 let proximoId = 4

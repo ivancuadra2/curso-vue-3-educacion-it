@@ -9,15 +9,18 @@
                   nombre x cantidad = $ subtotal (precio * cantidad)
                   y un botón "Quitar" que llame a quitar(item.id). -->
     <ul>
-      <li v-for="producto in items">{{producto.nombre}} x 1 = $ {{producto.precio * 1  }} <button>Quitar</button></li>
+      <li v-for="producto in items">{{producto.nombre}} x {{ producto.cantidad }} = $ {{producto.precio * producto.cantidad  }} 
+        <button @click="tienda.quitarProductoDelCarro(producto.id)">Quitar</button></li>
     </ul>
 
-    <!-- TODO 16: Mostrá el total usando la función `total()`. -->
-    <p><strong>Total: $ 0</strong></p>
+    <p><strong>Total: $ {{ total() }}</strong></p>
   </aside>
 </template>
 
 <script setup>
+import {  useTiendaStore} from '@/stores/tienda'
+
+const tienda = useTiendaStore()
 const props = defineProps({
   items: Array})
 // TODO 12: Declará la prop `items` (tipo Array, requerida).

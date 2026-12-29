@@ -3,7 +3,7 @@
   <div class="tarjeta">
     <header class="tarjeta__header">
       <!-- TODO 4: Mostrá la prop `titulo`. -->
-      <h4>Título</h4>
+      <h4>{{ props.titulo }}</h4>
 
       <!-- TODO 5: Al hacer click emití el evento 'cerrar'. -->
       <button class="cerrar">✕</button>
@@ -21,6 +21,7 @@
 </template>
 
 <script setup>
+const props = defineProps(['titulo'])
 // TODO 1: Declará las props:
 //   - titulo:    String, requerida
 //   - destacada: Boolean, por defecto false
